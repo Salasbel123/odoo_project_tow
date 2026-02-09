@@ -1,0 +1,97 @@
+<odoo>
+
+
+<record id="view_student_list" model="ir.ui.view">
+    <field name="name">student.list</field>
+    <field name="model">school.management</field>
+    <field name="arch" type="xml">
+        <list string="Students">
+            <field name="name"/>
+            <field name="age"/>
+            <field name="state"/>
+            <field name="is_adult"/>
+        </list>
+    </field>
+</record>
+
+
+<!-- form -->
+
+<record id="view_student_form" model="ir.ui.view">
+    <field name="name">student.form</field>
+    <field name="model">school.management</field>
+    <field name="arch" type="xml">
+        <form string="Student">
+          <header>
+                <button name="duplicate_student"
+                type="object"
+                string="Duplicate Student"
+                class="btn-primary"/>
+
+               <button name="activate_selected_students"
+                type="object"
+                string="Activate Student"
+                class="btn-primary"/>
+                <button name="show_active_students"
+                type="object"
+                string="Show Active Students"
+                class="btn-success"/>
+
+          </header>
+
+
+
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="age"/>
+                    <field name="state"/>
+                    <field name="is_adult" readonly="1"/>
+                </group>
+
+                 <group>
+            <field name="active_student_count" readonly="1"/>
+                 </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+
+<!-- search view -->
+
+<record id="student_search" model="ir.ui.view">
+    <field name="name">student.search</field>
+    <field name="model">school.management</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+            <filter string="Adult Students" name="adult_students" domain="[('is_adult','=',True)]"/>
+            <filter string="Minor Students" name="minor_students" domain="[('is_adult','=',False)]"/>
+        </search>
+    </field>
+</record>
+
+
+
+
+
+
+<!-- Action -->
+
+<record id="action_student" model="ir.actions.act_window">
+    <field name="name">Students</field>
+    <field name="res_model">school.management</field>
+    <field name="view_mode">list,form</field>
+        <!-- 🔴 هذا هو الربط -->
+    <field name="search_view_id" ref="student_search"/>
+</record>
+
+
+<!-- menu -->
+<menuitem id="menu_school_root" name="School"/>
+<menuitem id="menu_students"
+          parent="menu_school_root"
+          name="Students"
+          action="action_student"/>
+</odoo>
